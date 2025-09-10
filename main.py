@@ -33,14 +33,14 @@ def main():
         # movement
         updatable.update(dt)
         # collision check
-        for obj in asteroids:
-            if obj.collision_check(ship):
+        for asteroid in asteroids:
+            if asteroid.collision_check(ship):
                 print("Game over!")
                 exit()
-            for bullet in shots:
-                if obj.collision_check(bullet):
-                    bullet.kill()
-                    obj.kill()
+            for shot in shots:
+                if asteroid.collision_check(shot):
+                    shot.kill()
+                    asteroid.split()
         # render
         screen.fill((0,0,0))
         for obj in drawable:
