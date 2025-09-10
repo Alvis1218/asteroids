@@ -15,9 +15,13 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        # movement
+        ship.update(dt) 
+        # render
         screen.fill((0,0,0))
         ship.draw(screen)
         pygame.display.flip()
+        # move to next tick
         dt = game_clock.tick(60)/1000
 
 
