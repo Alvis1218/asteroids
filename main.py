@@ -37,6 +37,10 @@ def main():
             if obj.collision_check(ship):
                 print("Game over!")
                 exit()
+            for bullet in shots:
+                if obj.collision_check(bullet):
+                    bullet.kill()
+                    obj.kill()
         # render
         screen.fill((0,0,0))
         for obj in drawable:
