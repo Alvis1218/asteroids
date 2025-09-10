@@ -22,12 +22,18 @@ def main():
     # initialise objects
     ship = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroidfield = AsteroidField()
+    # game loop
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         # movement
-        updatable.update(dt) 
+        updatable.update(dt)
+        # collision check
+        for obj in asteroids:
+            if obj.collision_check(ship):
+                print("Game over!")
+                exit()
         # render
         screen.fill((0,0,0))
         for obj in drawable:
